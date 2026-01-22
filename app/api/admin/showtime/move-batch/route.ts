@@ -252,7 +252,9 @@ WHERE b.showtime_id = ?
   AND b.status = 1;
 `, m.showtime_id);
                         for (const seat of InfoSeatPaid) {
-                            const [mapped]: any = await conn.query(
+
+                            // Try match ghế y chang
+                            const [exact]: any = await conn.query(
                                 `SELECT seat_id
      FROM seats
      WHERE room_id = ?
@@ -261,15 +263,48 @@ WHERE b.showtime_id = ?
                                 [newRoomId, seat.seat_row, seat.seat_column]
                             );
 
-                            if (!mapped.length) {
-                                throw new Error(`Không tìm thấy ghế ${seat.seat_row}${seat.seat_column} trong phòng mới`);
+                            let newSeatId = null;
+
+                            if (exact.length) {
+                                newSeatId = exact[0].seat_id;
+                            } else {
+                                // 2️⃣ Fallback: tìm ghế gần nhất còn trống
+                                const [nearest]: any = await conn.query(
+                                    `SELECT s.seat_id
+       FROM seats s
+       JOIN showtime_seat st ON st.seat_id = s.seat_id
+       WHERE s.room_id = ?
+         AND st.status = 0
+       ORDER BY
+         ABS(ASCII(s.seat_row) - ASCII(?))
+         + ABS(s.seat_column - ?) ASC
+       LIMIT 1`,
+                                    [newRoomId, seat.seat_row, seat.seat_column]
+                                );
+
+                                if (!nearest.length) {
+                                    //  Không còn ghế nào trống thì mới throw
+                                    throw new Error(
+                                        `Không còn ghế trống phù hợp để thay thế cho ${seat.seat_row}${seat.seat_column}`
+                                    );
+                                }
+
+                                newSeatId = nearest[0].seat_id;
                             }
 
+                            // 3️⃣ Update ticket
                             await conn.query(
                                 `UPDATE ticket SET seat_id = ? WHERE ticket_id = ?`,
-                                [mapped[0].seat_id, seat.ticket_id]
+                                [newSeatId, seat.ticket_id]
+                            );
+
+                            // 4️⃣ (QUAN TRỌNG) mark ghế mới là đã đặt
+                            await conn.query(
+                                `UPDATE showtime_seat SET status = 1 WHERE seat_id = ? and showtime_id=?`,
+                                [newSeatId, m.showtime_id]
                             );
                         }
+
                         // push where param
                         params.push(m.showtime_id);
                         const sql = `UPDATE showtime SET ${updates.join(", ")} WHERE showtime_id = ?`;

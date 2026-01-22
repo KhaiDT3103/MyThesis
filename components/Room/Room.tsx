@@ -109,26 +109,25 @@ function Room({
                   return (
                     <div
                       key={col}
-                      className={`${
-                        isAside
+                      className={`${isAside
                           ? "bg-transparent"
                           : isBooked
-                          ? "bg-gray-500 text-white"
-                          : seatSelected.some((s) => s.seat_id === seat_id)
-                          ? "bg-(--color-yellow) hover:cursor-pointer"
-                          : "bg-white hover:cursor-pointer"
-                      } w-8 h-6 md:w-10 md:h-8 rounded-lg md:rounded-xl flex items-center 
+                            ? "bg-gray-500 text-white"
+                            : seatSelected.some((s) => s.seat_id === seat_id)
+                              ? "bg-red-500 hover:cursor-pointer"
+                              : "bg-white hover:cursor-pointer"
+                        } w-8 h-6 md:w-10 md:h-8 rounded-lg md:rounded-xl flex items-center 
                       justify-center text-(--color-purple) font-semibold`}
                       onClick={
                         !isBooked && !isAside
                           ? () =>
-                              selectSeat(
-                                seat_id,
-                                seatLabel,
-                                rowSeats,
-                                col_real,
-                                aside
-                              )
+                            selectSeat(
+                              seat_id,
+                              seatLabel,
+                              rowSeats,
+                              col_real,
+                              aside
+                            )
                           : undefined
                       }
                     >

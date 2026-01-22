@@ -75,20 +75,10 @@ export default function verifyOtp() {
         setError(String(err?.message || err));
       })
       .finally(() => setLoading(false));
-  }, [userID]);
+  }, [userID, isCancelBooking]);
 
 
-  useEffect(() => {
-    getBookingHistory(userID)
-      .then((res) => {
-        setBookingHis(res);
-      })
-      .catch((err) => {
-        console.error(err);
-        setError(String(err?.message || err));
-      })
-      .finally(() => setLoading(false));
-  }, [isCancelBooking]);
+
 
   if (status === "loading") {
     return (

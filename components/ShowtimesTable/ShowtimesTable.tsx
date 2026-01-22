@@ -334,20 +334,20 @@ export default function ShowtimeTimetable({
     e.preventDefault();
     const d = dragData.current;
     if (!d) return;
-    if (d.type === "existing") {
-      const requireSeats = d.total_seats ?? 0;
-      const roomTotalSeats = total_seats ?? 0;
-      if (requireSeats > roomTotalSeats) {
-        Swal.fire({
-          icon: "warning",
-          title: "Không đủ điều kiện đổi phòng",
-          text: `Phòng này chỉ có ${roomTotalSeats} ghế, không đáp ứng suất chiếu cần ${requireSeats} ghế.`,
-          confirmButtonText: "Đã hiểu",
-        });
-        dragData.current = null;
-        return;
-      }
-    }
+    // if (d.type === "existing") {
+    //   const requireSeats = d.total_seats ?? 0;
+    //   const roomTotalSeats = total_seats ?? 0;
+    //   if (requireSeats > roomTotalSeats) {
+    //     Swal.fire({
+    //       icon: "warning",
+    //       title: "Không đủ điều kiện đổi phòng",
+    //       text: `Phòng này chỉ có ${roomTotalSeats} ghế, không đáp ứng suất chiếu cần ${requireSeats} ghế.`,
+    //       confirmButtonText: "Đã hiểu",
+    //     });
+    //     dragData.current = null;
+    //     return;
+    //   }
+    // }
     const roomShow = grouped[activeDate ?? ""]?.[String(roomId)] ?? {};
     const currentOccupant = roomShow[slotId] || null;
     //Nếu thả movie vào slot hiện tại có movie đó

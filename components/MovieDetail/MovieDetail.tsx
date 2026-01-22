@@ -218,7 +218,7 @@ function MovieDetail({
     }
 
     // nếu chưa đủ số ghế → chọn tiếp
-    if (totalSeats < totalTickets) {
+    if (true) {
       // kiểm tra vị trí ghế
       if (isSingleGap(rowSeat, colSeat, aside)) {
         Swal.fire({
@@ -239,6 +239,7 @@ function MovieDetail({
       if (res.success) {
         console.log("Đã khóa ghế thành công");
       } else {
+
         Swal.fire({
           title: "Lưu ý!",
           text: "Ghế đang được giữ bởi người khác!!!",
@@ -250,6 +251,7 @@ function MovieDetail({
             cancelButton: `btn_alert`,
           },
         });
+
         return;
       }
 
@@ -278,17 +280,22 @@ function MovieDetail({
         ],
       }));
     } else {
-      Swal.fire({
-        title: "Lưu ý!",
-        text: "Bạn đã mua đủ số ghế!",
-        confirmButtonText: "ĐỒNG Ý",
-        buttonsStyling: false,
-        customClass: {
-          popup: "popup_alert",
-          confirmButton: `btn_alert`,
-          cancelButton: `btn_alert`,
-        },
-      });
+      // Swal.fire({
+      //   title: "Lưu ý!",
+      //   text: "Bạn đã mua đủ số ghế!",
+      //   confirmButtonText: "ĐỒNG Ý",
+      //   buttonsStyling: false,
+      //   customClass: {
+      //     popup: "popup_alert",
+      //     confirmButton: `btn_alert`,
+      //     cancelButton: `btn_alert`,
+      //   },
+      // });
+      // setState((prev) => ({
+      //   ...prev, seatSelected: {
+      //     ...prev.seatSelected, "Thường": { prev.seatSelected..quantity + 1 }
+      //   }
+      // }))
     }
   };
 
@@ -853,8 +860,8 @@ function MovieDetail({
             {state.timesSelected?.room_name !== "" &&
               state.timesSelected?.time !== "" &&
               state.timesSelected?.room_name +
-                " | " +
-                state.timesSelected?.time}
+              " | " +
+              state.timesSelected?.time}
             {state.seatSelected?.length !== 0 &&
               state.seatSelected?.map((m) => (
                 <span key={m.seat_id}> | {m.label}</span>
@@ -889,19 +896,19 @@ function MovieDetail({
               <span>Tạm tính:</span>
               <span className="font-bold">
                 {// tổng tiền vé
-                (
-                  state.ticketSelected &&
-                  state.foodSelected &&
-                  Object.keys(state.ticketSelected).reduce((sum, key) => {
-                    const item = state.ticketSelected[key];
-                    return sum + item.quantity * item.price;
-                  }, 0) +
+                  (
+                    state.ticketSelected &&
+                    state.foodSelected &&
+                    Object.keys(state.ticketSelected).reduce((sum, key) => {
+                      const item = state.ticketSelected[key];
+                      return sum + item.quantity * item.price;
+                    }, 0) +
                     // tổng tiền combo / food
                     Object.keys(state.foodSelected).reduce((sum, key) => {
                       const item = state.foodSelected[key];
                       return sum + item.quantity * item.price;
                     }, 0)
-                )?.toLocaleString("vi-VN")}{" "}
+                  )?.toLocaleString("vi-VN")}{" "}
                 VNĐ
               </span>
             </div>
